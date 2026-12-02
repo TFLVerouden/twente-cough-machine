@@ -19,7 +19,7 @@ Committing a change means committing **inside the submodule** first, then commit
 
 Not all submodules are up to date. In particular, `hardware/` (component docs, pin assignments, wiring) lags behind the actual setup, so treat `firmware/` and `control/` code and READMEs as the source of truth.
 
-`twente-cough-machine.code-workspace` opens each submodule as a separate VS Code workspace folder, with pytest enabled.
+`twente-cough-machine.code-workspace` opens each submodule as a separate VS Code workspace folder.
 
 ## Environment setup
 
@@ -42,10 +42,6 @@ Machine-specific state is kept in each project's `.config/`: `connections.ini` (
 # control: run an experiment (opens a file picker when the TOML is omitted)
 python run.py path/to/experiment.toml
 
-# control: tests (only control/tests is a real pytest suite)
-pytest tests
-pytest tests/test_run_log_saving.py::<test_name>
-
 # control: regenerate the documented config template after a schema change
 python -m tcm_control.config.regenerate_template
 
@@ -58,7 +54,7 @@ pio run -e itsybitsy_mac -t upload
 pio device monitor
 ```
 
-Files named `test_*.py` under `control/scripts/tests/` and `utils/examples/` are hardware or manual demo scripts, not unit tests.
+There is no automated test suite, and the user does not want one. Files named `test_*.py` under `control/scripts/` and `utils/examples/` are manual hardware or demo scripts.
 
 ## Architecture: control ↔ firmware
 
@@ -97,7 +93,7 @@ The PC (`tcm_control`) controls experiments and external instruments. The microc
   If one of these needs changing, **ask permission first** and describe the proposed change.
 - **Prefer plain Python** and libraries that are already dependencies over importing new ones.
 - **Plotting:** match existing styles, preferably through `tcm_utils.plot_style` (`use_tcm_poster_style`, `set_grid`, `set_log_axes`, `plot_binned_area`, …), the `styles/*.mplstyle` files, and `scientific_cmaps` / `set_cvd_friendly_colors` / `get_color` for colors.
-- **Testing:** the user runs full scripts themselves. Don't create separate test scripts. A small test in the `if __name__ == "__main__":` block at the bottom of a module is welcome.
+- **Testing:** the user runs full scripts themselves. Don't write unit tests, pytest suites, or separate test scripts. A small test in the `if __name__ == "__main__":` block at the bottom of a module is welcome.
 - **Stay in scope.** Don't fix unrelated issues you notice; report them to the user instead.
 - Keep the submodule READMEs current when behavior changes. They are detailed, user-facing references for config keys, output files, and serial commands.
 - Several scripts are configured with constants at the top of the file (for example `scripts/calibration/pressure_calibration.py`, `scripts/clean_channel.py`) rather than CLI arguments.
