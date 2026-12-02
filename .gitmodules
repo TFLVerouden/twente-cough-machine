@@ -1,6 +1,3 @@
-[submodule "tcm-control"]
-	path = tcm-control
-	url = https://github.com/TFLVerouden/tcm-control.git
 [submodule "control"]
 	path = control
 	url = https://github.com/TFLVerouden/tcm-control.git
