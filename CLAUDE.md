@@ -98,3 +98,4 @@ The PC (`tcm_control`) controls experiments and external instruments. The microc
 - Keep the submodule READMEs current when behavior changes. They are detailed, user-facing references for config keys, output files, and serial commands.
 - Several scripts are configured with constants at the top of the file (for example `scripts/calibration/pressure_calibration.py`, `scripts/clean_channel.py`) rather than CLI arguments.
 - Only `.vscode/settings.json` is shared in `control`; keep other `.vscode` files local.
+- When committing, do not care about updating the meta-repository.
