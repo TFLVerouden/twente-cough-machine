@@ -8,7 +8,8 @@
     { "name": "analysis-piv", "path": "analysis/piv" },
     { "name": "analysis-dropsize", "path": "analysis/dropsize" },
     { "name": "analysis-video", "path": "analysis/video" },
-    { "name": "analysis-rheology", "path": "analysis/rheology" }
+    { "name": "analysis-rheology", "path": "analysis/rheology" },
+    { "name": "analysis-mie-inversion", "path": "analysis/mie-inversion" }
   ],
   "settings": {
     "python.testing.pytestEnabled": false,

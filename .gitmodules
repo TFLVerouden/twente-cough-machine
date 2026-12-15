@@ -34,3 +34,7 @@
 	path = poster
 	url = https://github.com/TFLVerouden/tcm-poster.git
 	branch = main
+[submodule "analysis/mie-inversion"]
+	path = analysis/mie-inversion
+	url = https://github.com/TFLVerouden/tcm-mie-inversion.git
+	branch = main
